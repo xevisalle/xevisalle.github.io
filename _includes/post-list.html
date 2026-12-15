@@ -1,0 +1,14 @@
+<div class="post-list">
+  {% assign post_limit = include.limit | default: site.posts.size %}
+  {% for post in site.posts limit: post_limit %}
+  <a class="post-card" href="{{ post.url | relative_url | escape }}">
+    {% include post-heading.html post=post card=true %}
+    {% assign excerpt = post.description | default: post.excerpt | strip_html | strip %}
+    {% if excerpt != empty %}
+    <div class="post-card-excerpt">{{ excerpt | truncatewords: 25 | escape_once }}</div>
+    {% endif %}
+  </a>
+  {% else %}
+  <div class="no-posts">// no posts yet — check back soon</div>
+  {% endfor %}
+</div>

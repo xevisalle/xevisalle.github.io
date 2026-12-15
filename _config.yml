@@ -1,0 +1,10 @@
+title: Xavier Salleras
+url: https://xevisalle.com
+timezone: Europe/Madrid
+author: xevisalle
+twitter_username: xevisalle
+logo: /images/xevi.jpg
+description: Xavier Salleras researches applied cryptography, zero-knowledge proofs, and security for embedded systems and wireless networks.
+permalink: /blog/:year/:month/:day/:title/
+exclude:
+  - scripts/

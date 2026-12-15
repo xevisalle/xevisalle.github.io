@@ -1,0 +1,13 @@
+{% assign entry = include.post %}
+{% if entry.series %}
+  <div class="post-series">{{ entry.series | escape }} <span>series{% if entry.number %} · #{{ entry.number | escape }}{% endif %}</span></div>
+{% endif %}
+{% if include.card %}
+  <div class="post-card-title">{{ entry.title | escape }}</div>
+{% else %}
+  <h1 class="post-title">{{ entry.title | escape }}</h1>
+{% endif %}
+<div class="post-meta">
+  <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%B %d, %Y" }}</time>
+  <span>· by {% if include.card %}{{ entry.author | default: site.author | escape }}{% else %}<a rel="author" href="{{ '/' | relative_url }}">{{ entry.author | default: site.author | escape }}</a>{% endif %}</span>
+</div>

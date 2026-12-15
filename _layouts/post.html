@@ -1,0 +1,24 @@
+---
+layout: default
+---
+
+<a href="{{ '/blog/' | relative_url }}" class="back-link">&#8592; back to blog</a>
+
+<article>
+<header class="post-header">
+  {% include post-heading.html post=page %}
+</header>
+
+<div class="post-body">
+  {{ content }}
+</div>
+
+{% if page.tags %}
+<div class="post-tags">
+  <span>tags:</span>
+  {% for tag in page.tags %}
+    <span class="post-tag">{{ tag | escape }}</span>
+  {% endfor %}
+</div>
+{% endif %}
+</article>
